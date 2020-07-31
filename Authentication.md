@@ -25,3 +25,22 @@ We are going to create an `openpaas` client by importing it from a https://gist.
 
 If all is OK, you will find the `openpaas` client in http://localhost:8888/auth/admin/master/console/#/realms/master/clients.
 The client is now configured to handle things related to application running on http://localhost:9900. If your Web application is running on another URL, please update it.
+
+### Create users
+
+In order to use keycloak with openpaas in development mode, you will have to manually create some users in keycloak. As admin:
+
+1. Go to http://localhost:8888/auth/admin/master/console/#/create/user/master
+2. Fill the fields with a user which already exists in OP database, like `user1@open-paas.org`. 
+3. Toggle the `Email Verified`
+4. Save
+5. Once created, open the user, and go to the 'Credentials' tab to set a password, an toggle off the `Temporary` toggle.
+
+You can now login with this user in keycloak, and soon in OpenPaaS Web applications.
+
+### Configure OpenPaaS backend
+
+Note: This will be deprecated once https://ci.linagora.com/linagora/lgs/openpaas/esn/merge_requests/1267 and related are merged.
+
+Take a look at the instructions on http://docs.open-paas.org/apis/auth/oidc/#authenticating-incoming-rest-api-calls
+You have to get the `client_secret` from your current `openpaas` client in keycloak and replace the values in the configuration (if you followed the instructions, the `client_secret` should be `0424a4c0-54f4-4fc5-8dab-29f994b5886a`)
