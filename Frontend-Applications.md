@@ -1,5 +1,2 @@
 ## Development
 
-### Authentication
-
-TODO
