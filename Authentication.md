@@ -15,12 +15,13 @@ You will be able to login on http://localhost:8888/auth/admin/master/console/ as
 
 ### Create client
 
-We are going to create an `openpaas` client by importing it from a XYZ.
+We are going to create an `openpaas` client by importing it from a https://gist.github.com/chamerling/60b716f5c2c933bc30e192a4f7969f04.
 
-1. Go to http://localhost:8888/auth/admin/master/console/#/realms/master/partial-import
-2. Select the XYZ file
-3. Toggle the 'Import clients (6)' to `ON`, set the 'If resource exists' to `Skip`
-4. Click on import
+1. Download the JSON file from https://gist.github.com/chamerling/60b716f5c2c933bc30e192a4f7969f04
+2. Go to http://localhost:8888/auth/admin/master/console/#/realms/master/partial-import
+3. Select the realm-export.json file you just downloaded from step 1
+4. Toggle the 'Import clients (6)' to `ON`, set the 'If resource exists' to `Skip`
+5. Click on import
 
 If all is OK, you will find the `openpaas` client in http://localhost:8888/auth/admin/master/console/#/realms/master/clients.
 The client is now configured to handle things related to application running on http://localhost:9900. If your Web application is running on another URL, please update it.
