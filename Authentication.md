@@ -1,8 +1,8 @@
-Web applications can use OIDC or basic authentication to provide user authentication. The current page gives instructions on own to configure OIDC provider and Web applications for this.
+Web applications can use OpenID Connect (OIDC) or cookie-based authentication to provide user authentication. The current page gives instructions on own to configure OIDC provider and Web applications for this.
 
 ## OIDC
 
-For development purposes, Keycloak is one of the best and quick candidate to set up things.
+For development purposes, [Keycloak](https://www.keycloak.org/) is one of the best and quick candidate to quickly setup things.
 In order to use OIDC, you must start a keycloak server and then create an OIDC client:
 
 ### Start keycloak
@@ -36,7 +36,7 @@ In order to use keycloak with openpaas in development mode, you will have to man
 4. Save
 5. Once created, open the user, and go to the 'Credentials' tab to set a password, an toggle off the `Temporary` toggle.
 
-You can now login with this user in keycloak, and soon in OpenPaaS Web applications.
+You can now login with this user in keycloak, and then in OpenPaaS Web applications.
 
 ### Configure OpenPaaS backend
 
@@ -44,3 +44,17 @@ Note: This will be deprecated once https://ci.linagora.com/linagora/lgs/openpaas
 
 Take a look at the instructions on http://docs.open-paas.org/apis/auth/oidc/#authenticating-incoming-rest-api-calls
 You have to get the `client_secret` from your current `openpaas` client in keycloak and replace the values in the configuration (if you followed the instructions, the `client_secret` should be `0424a4c0-54f4-4fc5-8dab-29f994b5886a`)
+
+### Configure Web applications
+
+Web application must be configured to use the OIDC provider (keycloak); This is possible using the `.env` file at the root of any Web application. In order to use OIDC, you have to update the `.env` file like:
+
+```
+# Auth provider, possible values are "oidc" or "basic"
+AUTH_PROVIDER="oidc"
+
+# Auth provider settings
+AUTH_PROVIDER_SETTINGS={"authority": "http://localhost:8888/auth/realms/master", "client_id": "openpaas", "redirect_uri": "http://localhost:9900/#/auth/oidc/callback", "post_logout_redirect_uri": "http://localhost:9900/", "response_type": "id_token token", "scope": "openid email profile"}
+```
+
+Please update the values in `AUTH_PROVIDER_SETTINGS` if you did not followed the instructions above.
