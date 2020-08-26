@@ -11,7 +11,7 @@ In order to use OIDC, you must start a keycloak server and then create an OIDC c
 docker run -p 8888:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=admin jboss/keycloak
 ```
 
-You will be able to login on http://localhost:8888/auth/admin/master/console/ as administrator with admin:admin credentials.
+You will be able to login on http://localhost:8888/auth/admin/master/console/ as administrator with `admin` user and `admin` password.
 
 ### Create client
 
